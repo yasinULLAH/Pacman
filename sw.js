@@ -66,15 +66,19 @@ if (workbox) {
     },
     {
         "url": "index.html",
-        "revision": "69e346b9e1c27020bc01c623f8b9ab9c"
+        "revision": "70e84587638a63c90816a3a9c4da33e9"
     },
     {
         "url": "logo.png",
         "revision": "664b1dbf60268896ae75f033cacc9ab6"
     },
     {
+        "url": "manifest.json",
+        "revision": "1bc686d341ea53419de076f8913b6e99"
+    },
+    {
         "url": "offline.html",
-        "revision": "7656c61e25225c4fcc77cb000be6d527"
+        "revision": "e44c2a14d302044a1563011533ecb34c"
     },
     {
         "url": "package-lock.json",
@@ -83,6 +87,14 @@ if (workbox) {
     {
         "url": "package.json",
         "revision": "34e3869205f241f6a8ca4a3d370ddde3"
+    },
+    {
+        "url": "pwa-register.js",
+        "revision": "3ec872e4f752840ad8f85922ff6cebe7"
+    },
+    {
+        "url": "sw.js",
+        "revision": "692af7446bb08dbed86806fea6646b63"
     },
     {
         "url": "desktop/main.js",
