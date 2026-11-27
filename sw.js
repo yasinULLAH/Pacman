@@ -65,8 +65,16 @@ if (workbox) {
         "revision": "ae231d3ab9a2277cf54e787322cfeeb9"
     },
     {
+        "url": "CLIENT-README.md",
+        "revision": "4339cbff79f00e936014279f9fc89b5d"
+    },
+    {
+        "url": "FEATURES.md",
+        "revision": "f307a662956b93534b6e9c6532c55672"
+    },
+    {
         "url": "index.html",
-        "revision": "490a00933c218ae000cdb8079c62744f"
+        "revision": "7ef67ef5ef8848b379b3ea755ff3add2"
     },
     {
         "url": "logo.png",
@@ -93,8 +101,12 @@ if (workbox) {
         "revision": "3ec872e4f752840ad8f85922ff6cebe7"
     },
     {
+        "url": "README.md",
+        "revision": "33d88cfe9e854892a239bba2e2b02cff"
+    },
+    {
         "url": "sw.js",
-        "revision": "960f32e4abcc85ba25183741e23a7e4b"
+        "revision": "b1b3e17becea1e2efcf2a29e4dcac59a"
     },
     {
         "url": "desktop/main.js",
