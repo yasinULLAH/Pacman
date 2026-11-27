@@ -185,6 +185,50 @@ input[type=range]{width:125px;accent-color:var(--gold)}
 .spec-row .ai-lvl-btn{width:auto;flex:0 0 auto;min-width:96px;font-size:8.5px;padding:10px 8px;border-color:#00ffaa88;color:#00ffaa}
 .pow-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:7.5px;width:100%;text-align:left;background:var(--card);padding:9px;border-radius:10px;border:1px solid rgba(0,255,255,.28)}
 .pow-grid span{color:var(--cyan)}
+.overlay{scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.overlay::-webkit-scrollbar{width:6px}
+.overlay::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+.overlay::-webkit-scrollbar-track{background:transparent}
+#menuOv{padding:max(8px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+#menuOv .panel{max-width:448px;padding:14px 15px 12px;gap:8px}
+.menu-hero{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%}
+#menuOv .title{font-size:clamp(24px,7.2vw,38px);letter-spacing:2px;line-height:1.05}
+#menuOv .sub{font-size:8px;line-height:1.35;opacity:.92}
+#menuOv .chase{max-width:100%;height:24px;border-radius:7px}
+#menuOv .chase-inner{top:3px;gap:8px}
+#menuOv .cpac,#menuOv .cg{width:18px;height:18px}
+#menuOv .cg{border-radius:9px 9px 3px 3px}
+#menuOv .cg::before,#menuOv .cg::after{top:4px;width:5px;height:6px}
+#menuOv .cg::before{left:3px}#menuOv .cg::after{right:3px}
+.menu-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+.mstat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 4px;background:rgba(255,255,255,.04);border:1px solid rgba(42,42,255,.42);border-radius:10px;min-width:0}
+.mstat .ml{font-size:6.5px;color:#9aa7d6;letter-spacing:.5px}
+.mstat .mv{font-size:9.5px;color:var(--gold);text-shadow:0 0 8px #ffe60044;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mstat.daily .mv{color:var(--cyan);text-shadow:0 0 8px #00ffff44}
+.mode-card{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:8px;background:rgba(10,14,36,.72);border:1px solid rgba(42,42,255,.4);border-radius:12px}
+#menuOv .mode-bar{max-width:100%;gap:5px}
+#menuOv .mode-btn{padding:7px 2px;font-size:7.5px;border-radius:8px}
+#menuOv #modeDesc{max-width:100%;font-size:7px;line-height:1.45;min-height:11px}
+.menu-actions{display:flex;flex-direction:column;gap:7px;width:100%}
+#menuOv #btnPlay{max-width:100%;min-height:42px;padding:11px 14px;font-size:11.5px;letter-spacing:.5px}
+.menu-quick-row{display:none;flex-wrap:wrap;gap:6px;width:100%}
+.menu-quick-row .btn{flex:1 1 130px;max-width:none;min-height:34px;padding:8px;font-size:8px}
+#menuOv .spec-row{max-width:100%;gap:6px}
+#menuOv .spec-row .btn{min-height:36px;padding:8px 10px;font-size:9px}
+#menuOv .spec-row .ai-lvl-btn{min-width:94px;font-size:8px;padding:8px}
+.menu-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+.nav-tile{font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:48px;padding:7px 3px;background:linear-gradient(180deg,rgba(16,22,56,.92),rgba(8,10,28,.96));border:2px solid var(--border);border-radius:11px;color:#e5ecff;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.4),0 0 8px color-mix(in srgb,var(--wall) 22%,transparent);transition:transform .08s,border-color .15s,background .15s,color .15s}
+.nav-tile:hover{border-color:#7272ff;color:#fff}
+.nav-tile:active{transform:scale(.96);background:var(--wall);border-color:var(--gold)}
+.nav-tile .ni{font-size:15px;line-height:1}
+.nav-tile .nt{font-size:6.5px;letter-spacing:.2px;white-space:nowrap}
+.menu-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding-top:7px;border-top:1px dashed rgba(42,42,255,.45)}
+#menuOv .dedic{margin-top:0;text-align:left;font-size:7px;line-height:1.55;flex:1}
+.credits-chip{font-family:inherit;font-size:7px;padding:7px 10px;border-radius:99px;background:rgba(16,22,56,.9);color:#c9d4ff;border:1.5px solid var(--border);cursor:pointer;white-space:nowrap;flex-shrink:0;transition:transform .08s,border-color .15s,color .15s}
+.credits-chip:hover{border-color:var(--gold);color:var(--gold)}
+.credits-chip:active{transform:scale(.95)}
+@media (max-width:360px){.nav-tile .nt{font-size:5.8px}.mstat .mv{font-size:8.5px}}
+@media (max-height:600px){#menuOv .panel{padding:10px 12px;gap:6px}#menuOv .title{font-size:24px}#menuOv .chase{height:20px}#menuOv .chase-inner{top:2px}#menuOv .cpac,#menuOv .cg{width:16px;height:16px}.mstat{padding:5px 3px}.mode-card{padding:6px;gap:4px}#menuOv #btnPlay{min-height:36px;padding:8px}.nav-tile{min-height:42px;padding:5px 2px;gap:3px}}
 @media (orientation:landscape) and (max-height:540px){
   #app{max-width:none}
   #controls.show{position:absolute;left:10px;bottom:8px;padding:0;z-index:5;--b:min(48px,14vh)}
@@ -244,12 +288,19 @@ input[type=range]{width:125px;accent-color:var(--gold)}
 </div>
 <!-- MENU -->
 <div aria-label="Main menu" aria-modal="true" class="overlay show" id="menuOv" role="dialog"><div class="panel">
+<div class="menu-hero">
 <div class="title">PAC-MAN</div>
 <div class="sub">Endless Mazes · by Yasin Ullah</div>
 <div class="chase"><div class="chase-inner">
 <div class="cg" style="--c:#ffb852"></div><div class="cg" style="--c:#00ffff"></div><div class="cg" style="--c:#ffb8ff"></div><div class="cg" style="--c:#ff0000"></div><div class="cpac"></div>
 </div></div>
-<div class="hi-line">HIGH <span id="menuHi">0</span> · BEST LVL <span id="menuBest">1</span><span class="daily-hi" id="dailyBestLine">TODAY'S DAILY BEST: <b id="menuDaily">—</b></span></div>
+</div>
+<div class="menu-stats">
+<div class="mstat"><span class="ml">HIGH SCORE</span><span class="mv" id="menuHi">0</span></div>
+<div class="mstat"><span class="ml">BEST LEVEL</span><span class="mv" id="menuBest">1</span></div>
+<div class="mstat daily" id="dailyBestLine"><span class="ml">DAILY BEST</span><span class="mv" id="menuDaily">—</span></div>
+</div>
+<div class="mode-card">
 <div aria-label="Game mode" class="mode-bar" role="radiogroup">
 <button class="mode-btn active" data-mode="classic" role="radio">CLASSIC</button>
 <button class="mode-btn" data-mode="blitz" role="radio">BLITZ</button>
@@ -257,22 +308,29 @@ input[type=range]{width:125px;accent-color:var(--gold)}
 <button class="mode-btn" data-mode="chill" role="radio">CHILL</button>
 </div>
 <div id="modeDesc">Endless levels · Extra life every 10k</div>
-<button class="btn accent" data-act="playUrlSeed" id="btnUrlSeed" style="display:none">▶ PLAY SHARED SEED</button>
-<button class="btn primary" data-act="play" id="btnPlay">▶ PLAY</button>
+</div>
+<div class="menu-actions">
+<button class="btn primary" data-act="play" id="btnPlay">▶ PLAY CLASSIC</button>
+<div class="menu-quick-row" id="menuQuickRow">
+<button class="btn accent" data-act="playUrlSeed" id="btnUrlSeed" style="display:none">▶ SHARED SEED</button>
+<button class="btn accent" data-act="resumeRun" id="btnResumeRun" style="display:none">▶ RESUME</button>
+<button class="btn" data-act="continueGame" id="btnContinue" style="display:none">▶ MAX LVL</button>
+</div>
 <div class="spec-row">
 <button class="btn accent" data-act="spectate">🤖 SPECTATE AI</button>
 <button class="btn ai-lvl-btn" data-act="toggleAiSkill" id="menuAiSkill">HARDEST</button>
 </div>
-<button class="btn accent" data-act="resumeRun" id="btnResumeRun" style="display:none">▶ RESUME RUN</button>
-<button class="btn" data-act="continueGame" id="btnContinue" style="display:none">▶ START MAX LVL</button>
-<div class="btn-grid">
-<button class="btn" data-act="levels" id="btnLevels">MAZES &amp; SEED</button>
-<button class="btn" data-act="scores">RECORDS</button>
-<button class="btn" data-act="help">HOW TO PLAY</button>
-<button class="btn" data-act="settings">SETTINGS</button>
 </div>
-<button class="btn small" data-act="credits">CREDITS</button>
-<div class="dedic">Dedicated to my brother<br/><b>MUHIB ULLAH</b> <span class="heart">❤</span></div>
+<div class="menu-nav">
+<button class="nav-tile" data-act="levels" id="btnLevels"><span class="ni">🗺️</span><span class="nt">MAZES</span></button>
+<button class="nav-tile" data-act="scores"><span class="ni">🏆</span><span class="nt">RECORDS</span></button>
+<button class="nav-tile" data-act="help"><span class="ni">❓</span><span class="nt">GUIDE</span></button>
+<button class="nav-tile" data-act="settings"><span class="ni">⚙️</span><span class="nt">SETTINGS</span></button>
+</div>
+<div class="menu-footer">
+<div class="dedic">Dedicated to my brother <b>MUHIB ULLAH</b> <span class="heart">❤</span></div>
+<button class="credits-chip" data-act="credits">CREDITS</button>
+</div>
 </div></div>
 <!-- HELP -->
 <div aria-label="How to play" aria-modal="true" class="overlay" id="helpOv" role="dialog"><div class="panel">
@@ -1429,16 +1487,438 @@ function quitToMenu(){
 
 /* ================= SPECTATE AI BRAIN MODULE ================= */
 const AI_N = COLS * ROWS;
+const AI_QMASK = 2047;
 const aiGhostDist = new Int16Array(AI_N);
+const aiGhostTime = new Float32Array(AI_N);
+const aiGhostTime2 = new Float32Array(AI_N);
+const aiSingleTime = new Float32Array(AI_N);
+const aiDotDist = new Int16Array(AI_N);
 const aiPacDist = new Int16Array(AI_N);
 const aiFirstDir = new Int8Array(AI_N);
-const aiQ = new Int16Array(AI_N);
+const aiQ = new Int16Array(2048);
+const aiInQ = new Uint8Array(AI_N);
 const aiSafeVis = new Uint8Array(AI_N);
+const aiSafeStep = new Uint8Array(AI_N);
+const aiWalk = new Uint8Array(AI_N);
+const aiDeg = new Uint8Array(AI_N);
+const aiNb = new Int16Array(AI_N * 4);
 const aiRecent = [];
+let aiGridRef = null, aiPlannedTile = -1, aiPlannedDir = null, aiLastCheckAt = -9, aiLastRevAt = -9;
 
 function aiWrap(c, r){
-  if(r===TUNNEL_ROW){ if(c<0) return COLS-1; if(c>=COLS) return 0; }
+  if(r===TUNNEL_ROW) return ((c % COLS) + COLS) % COLS;
   return c;
+}
+
+function aiEnsureGraph(){
+  if(aiGridRef === G.grid) return;
+  aiGridRef = G.grid;
+  aiPlannedTile = -1; aiPlannedDir = null; aiLastCheckAt = -9; aiLastRevAt = -9;
+  aiNb.fill(-1);
+  for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){
+    const id = r*COLS + c;
+    const ok = !blocked(c, r);
+    aiWalk[id] = ok ? 1 : 0;
+    aiDeg[id] = 0;
+    if(!ok) continue;
+    let deg = 0;
+    for(let k=0;k<4;k++){
+      const nr = r + ORDER[k].y, nc = aiWrap(c + ORDER[k].x, nr);
+      if(nr>=0 && nr<ROWS && nc>=0 && nc<COLS && !blocked(nc, nr)){
+        aiNb[id*4 + k] = nr*COLS + nc;
+        deg++;
+      }
+    }
+    aiDeg[id] = deg;
+  }
+}
+
+function aiPacSpeed(){
+  return BASE * (G.frightTime > 0 ? G.spec.pacF : G.spec.pac) * (G.speedTime > 0 ? 1.32 : 1);
+}
+
+function aiGhostSpeed(g){
+  const s = G.spec, diff = DIFFICULTY[settings.difficulty];
+  const mMul = G.mode === 'chill' ? .82 : 1;
+  let sp = BASE * s.ghost * diff.ghost * mMul;
+  if(g.name === 'blinky' && isElroy() && G.mode !== 'chill') sp *= (G.dotsLeft <= s.elroy / 2 ? 1.1 : 1.05);
+  return sp;
+}
+
+function aiBuildGhostTimeMap(){
+  aiEnsureGraph();
+  aiGhostTime.fill(99);
+  aiGhostTime2.fill(99);
+  const s = G.spec, tunSpd = BASE * s.tunnel * 1.05;
+  const modeFlipSoon = G.frightTime <= 0 && (s.modes[G.modeIndex] - G.modeTime) < 2.2;
+  const freezeDelay = G.freezeTime > 0 ? Math.max(0, G.freezeTime - 0.35) : 0;
+  const invDelay = G.shieldInvuln > 0 ? Math.max(0, G.shieldInvuln - 0.25) : 0;
+  const globalDelay = Math.max(freezeDelay, invDelay);
+  const doorA = 11 * COLS + 13, doorB = 11 * COLS + 14;
+
+  for(const g of ghosts){
+    aiSingleTime.fill(99);
+    let head = 0, tail = 0;
+    const seed = (id, t, enqueue) => {
+      if(id < 0 || id >= AI_N || !aiWalk[id] || t >= aiSingleTime[id]) return;
+      aiSingleTime[id] = t;
+      if(enqueue !== false && !aiInQ[id]){ aiInQ[id] = 1; aiQ[tail & AI_QMASK] = id; tail++; }
+    };
+    const gSpd = aiGhostSpeed(g) * 1.08;
+
+    if(g.state === 'banished'){
+      const rt = g.respawnTimer || 0;
+      if(rt > 2.4) continue;
+      const tDoor = Math.max(globalDelay, rt + 2.8 / (BASE * .5));
+      seed(doorA, tDoor); seed(doorB, tDoor);
+    } else if(g.state === 'eaten' || g.state === 'entering'){
+      const dH = Math.hypot(g.x - 13.5, g.y - 11);
+      const tDoor = (g.state === 'eaten' ? dH / (BASE * 1.7) : 0) + 5.0 / (BASE * .5);
+      if(tDoor > 2.8) continue;
+      seed(doorA, Math.max(globalDelay, tDoor)); seed(doorB, Math.max(globalDelay, tDoor));
+    } else if(g.state === 'house'){
+      if(G.houseDots < g.dotLimit - 4 && G.idle < 1.6) continue;
+      const tDoor = Math.max(globalDelay, 0.40 + (Math.abs(g.x - 13.5) + 2.8) / (BASE * .5));
+      seed(doorA, tDoor); seed(doorB, tDoor);
+    } else if(g.state === 'leaving'){
+      const tDoor = Math.max(globalDelay, (Math.abs(g.x - 13.5) + Math.max(0, g.y - 11)) / (BASE * .5));
+      seed(doorA, tDoor); seed(doorB, tDoor);
+    } else {
+      const gr = Math.max(0, Math.min(ROWS - 1, Math.round(g.y)));
+      const gc = aiWrap(Math.round(g.x), gr);
+      const gid = gr * COLS + gc;
+      if(g.fright){
+        const fDelay = Math.max(globalDelay, G.frightTime - 0.65);
+        if(fDelay > 2.0) continue;
+        seed(gid, fDelay);
+        for(let k=0;k<4;k++){ const nb = aiNb[gid*4 + k]; if(nb >= 0) seed(nb, fDelay + 0.12); }
+      } else {
+        const inTun = gr === TUNNEL_ROW && (gc <= 5 || gc >= 22);
+        const curSpd = inTun ? tunSpd : gSpd;
+        const c1 = aiWrap(Math.floor(g.x), gr), c2 = aiWrap(Math.ceil(g.x), gr);
+        const r1 = Math.max(0, Math.min(ROWS - 1, Math.floor(g.y))), r2 = Math.max(0, Math.min(ROWS - 1, Math.ceil(g.y)));
+        seed(r1 * COLS + c1, globalDelay, false);
+        seed(r2 * COLS + c2, globalDelay, false);
+        seed(gid, globalDelay, false);
+
+        if(g.dir.x || g.dir.y){
+          const fr = gr + g.dir.y, fc = aiWrap(gc + g.dir.x, fr);
+          if(fr>=0 && fr<ROWS && fc>=0 && fc<COLS && aiWalk[fr*COLS + fc]){
+            let dx = (gc + g.dir.x) - g.x; if(Math.abs(dx) > COLS/2) dx -= Math.sign(dx)*COLS;
+            const rem = Math.min(1.5, Math.abs(dx) + Math.abs((gr + g.dir.y) - g.y));
+            seed(fr*COLS + fc, globalDelay + Math.max(0, (rem - 0.55) / curSpd), true);
+          }
+          let cDist = Math.abs(gc - g.x) + Math.abs(gr - g.y);
+          if(cDist > COLS/2) cDist = Math.abs(cDist - COLS);
+          for(let k=0;k<4;k++){
+            const d = ORDER[k];
+            if(d.x === g.dir.x && d.y === g.dir.y) continue;
+            const nr = gr + d.y, nc = aiWrap(gc + d.x, nr);
+            if(nr<0 || nr>=ROWS || nc<0 || nc>=COLS) continue;
+            const nid = nr*COLS + nc;
+            if(!aiWalk[nid]) continue;
+            const isRev = (d.x === -g.dir.x && d.y === -g.dir.y);
+            if(isRev){
+              if(modeFlipSoon) seed(nid, globalDelay + 0.60 / curSpd, true);
+              else seed(nid, globalDelay + 2.2 / curSpd, true);
+            } else {
+              seed(nid, globalDelay + Math.max(0.05, (cDist + 0.40) / curSpd), true);
+            }
+          }
+        } else {
+          seed(gid, globalDelay, true);
+        }
+      }
+    }
+
+    while(head < tail){
+      const u = aiQ[head & AI_QMASK]; head++; aiInQ[u] = 0;
+      const tu = aiSingleTime[u];
+      if(tu > 5.0) continue;
+      const base = u * 4;
+      for(let k=0;k<4;k++){
+        const v = aiNb[base + k];
+        if(v < 0) continue;
+        const vr = (v / COLS) | 0, vc = v - vr * COLS;
+        const eSpd = (vr === TUNNEL_ROW && (vc <= 5 || vc >= 22)) ? tunSpd : gSpd;
+        const nt = tu + 1 / eSpd;
+        if(nt < aiSingleTime[v] - 1e-3){
+          aiSingleTime[v] = nt;
+          if(!aiInQ[v]){ aiInQ[v] = 1; aiQ[tail & AI_QMASK] = v; tail++; }
+        }
+      }
+    }
+
+    for(let i=0;i<AI_N;i++){
+      const t = aiSingleTime[i];
+      if(t >= 90) continue;
+      if(t < aiGhostTime[i]){ aiGhostTime2[i] = aiGhostTime[i]; aiGhostTime[i] = t; }
+      else if(t < aiGhostTime2[i]){ aiGhostTime2[i] = t; }
+    }
+  }
+}
+
+function aiEdgeFatal(fx, fy, tx, ty, dur){
+  if(G.freezeTime > 0.35 || G.shieldInvuln > 0.35) return false;
+  let dxP = tx - fx; if(Math.abs(dxP) > COLS/2) dxP -= Math.sign(dxP)*COLS;
+  const dyP = ty - fy;
+  const s = G.spec, tunSpd = BASE * s.tunnel;
+  for(const g of ghosts){
+    if(g.state === 'leaving'){
+      if(g.y < 12.6 && Math.hypot(tx - 13.5, ty - 11) < 1.4) return true;
+      continue;
+    }
+    if(g.state !== 'active') continue;
+    if(g.fright && G.frightTime > 0.70) continue;
+    const gSpd = (Math.round(g.y)===TUNNEL_ROW && (g.x<5.5||g.x>21.5)) ? tunSpd : aiGhostSpeed(g) * 1.08;
+    for(let step=1;step<=4;step++){
+      const u = step * 0.25;
+      const px = fx + dxP * u, py = fy + dyP * u;
+      const gx = g.x + g.dir.x * gSpd * dur * u, gy = g.y + g.dir.y * gSpd * dur * u;
+      let dx = px - gx; if(Math.abs(dx) > COLS/2) dx -= Math.sign(dx)*COLS;
+      const dy = py - gy;
+      if(dx*dx + dy*dy < 0.88) return true;
+    }
+  }
+  return false;
+}
+
+/* Full-Maze No-Backtrack Voronoi Safe Territory Evaluator — prevents quadrant cages & pincers */
+function aiEvalTerritory(forbidId, sc, sr, pacSpd, startTime, margin, fromX, fromY){
+  const sid = sr * COLS + sc;
+  const stepDt = 1 / (pacSpd * 0.88);
+  const fatal = aiEdgeFatal(fromX, fromY, sc, sr, startTime) || aiGhostTime[sid] <= startTime + Math.min(margin, 0.24);
+  const immSlack = aiGhostTime[sid] - startTime;
+  if(fatal){
+    return {fatal:true, immSlack, safeArea:0, safeJunctions:0, maxSlack:immSlack, pelletTime:99, powTime:99, tunTime:99};
+  }
+  aiSafeVis.fill(0);
+  if(forbidId >= 0 && forbidId !== sid) aiSafeVis[forbidId] = 1;
+  let head = 0, tail = 0;
+  aiSafeVis[sid] = 1; aiSafeStep[sid] = 0; aiQ[tail++] = sid;
+  let safeArea = 0, safeJunctions = 0, maxSlack = immSlack;
+  let pelletTime = 99, powTime = 99, tunTime = 99;
+  const maxSteps = 44;
+
+  while(head < tail){
+    const u = aiQ[head++];
+    const st = aiSafeStep[u];
+    const tu = startTime + st * stepDt;
+    const slack = aiGhostTime[u] - tu;
+    const slack2 = aiGhostTime2[u] - tu;
+    safeArea++;
+    if(slack > maxSlack) maxSlack = slack;
+    if(aiDeg[u] >= 3 && slack >= 0.60 && slack2 >= 0.42) safeJunctions++;
+    const r = (u / COLS) | 0, c = u - r * COLS;
+    if(G.grid[r][c] === 'o' && slack >= 0.22 && tu < pelletTime) pelletTime = tu;
+    if(G.powerup && r === G.powerup.y && c === G.powerup.x && (G.powerup.id==='shield'||G.powerup.id==='freeze'||G.powerup.id==='speed') && tu < powTime) powTime = tu;
+    if(r === TUNNEL_ROW && (c === 0 || c === COLS - 1) && tu < tunTime) tunTime = tu;
+    if(st >= maxSteps) continue;
+    const nt = tu + stepDt;
+    if(aiGhostTime[u] <= nt + 0.12) continue;
+    const base = u * 4;
+    for(let k=0;k<4;k++){
+      const v = aiNb[base + k];
+      if(v < 0 || aiSafeVis[v]) continue;
+      if(aiGhostTime[v] <= nt + margin) continue;
+      aiSafeVis[v] = 1; aiSafeStep[v] = st + 1;
+      if(tail < 2047) aiQ[tail++] = v;
+    }
+  }
+  return {fatal:false, immSlack, safeArea, safeJunctions, maxSlack, pelletTime, powTime, tunTime};
+}
+
+/* Exact tile-snapped 8-step physics simulation against real Blinky/Pinky/Inky/Clyde target AI */
+function aiSimClearance(cx, cy, firstDir, pacSpd){
+  const stepDt = 1 / (pacSpd * 0.90);
+  const mode = currentMode(), elroy = isElroy(), tunSpd = BASE * G.spec.tunnel;
+  const sg = [];
+  let blinky = null;
+  for(const g of ghosts){
+    const copy = {name:g.name, x:g.x, y:g.y, dx:g.dir.x, dy:g.dir.y, state:g.state, fright:g.fright, corner:g.corner, spd:aiGhostSpeed(g)*1.06};
+    sg.push(copy);
+    if(g.name === 'blinky') blinky = copy;
+  }
+  let px = cx, py = cy, pdx = firstDir.x, pdy = firstDir.y;
+  let minClear = 99, simT = 0;
+
+  const stepGhost = (g, dt) => {
+    if(g.state === 'banished' || g.state === 'eaten' || g.state === 'entering' || g.state === 'house') return;
+    if(simT < G.freezeTime - 0.30) return;
+    if(g.state === 'leaving'){
+      const d = BASE * 0.5 * dt;
+      if(Math.abs(g.x - 13.5) > 0.01) g.x += Math.sign(13.5 - g.x) * Math.min(d, Math.abs(13.5 - g.x));
+      else { g.y -= d; if(g.y <= 11){ g.y = 11; g.state = 'active'; g.dx = -1; g.dy = 0; } }
+      return;
+    }
+    const sp = (g.fright && simT < G.frightTime - 0.45) ? BASE * G.spec.ghostF : (Math.round(g.y)===TUNNEL_ROW && (g.x<5.5||g.x>21.5)) ? tunSpd : g.spd;
+    let rem = sp * dt, guard = 0;
+    while(rem > 1e-5 && guard++ < 6){
+      const gx = Math.round(g.x), gy = Math.round(g.y);
+      const atC = Math.abs(g.x - gx) < 1e-3 && Math.abs(g.y - gy) < 1e-3;
+      if(atC){
+        g.x = gx; g.y = gy;
+        let tx = px, ty = py;
+        if(mode === 'scatter' && !(g.name === 'blinky' && elroy)){ tx = g.corner.x; ty = g.corner.y; }
+        else if(g.name === 'pinky'){ tx = px + pdx*4; ty = py + pdy*4; }
+        else if(g.name === 'inky' && blinky){ tx = (px + pdx*2)*2 - Math.round(blinky.x); ty = (py + pdy*2)*2 - Math.round(blinky.y); }
+        else if(g.name === 'clyde'){ const dd = (px-g.x)*(px-g.x)+(py-g.y)*(py-g.y); if(dd<=64){ tx=g.corner.x; ty=g.corner.y; } }
+        let bestK = -1, bestD = 1e9;
+        for(let k=0;k<4;k++){
+          const d = ORDER[k];
+          if(d.x === -g.dx && d.y === -g.dy) continue;
+          if(!g.fright && (gy===11||gy===23) && (gx===12||gx===15) && d.y === -1) continue;
+          const nx = aiWrap(gx + d.x, gy + d.y), ny = gy + d.y;
+          if(ny<0||ny>=ROWS||nx<0||nx>=COLS||blocked(nx, ny)) continue;
+          const dd = (nx - tx)*(nx - tx) + (ny - ty)*(ny - ty);
+          if(dd < bestD){ bestD = dd; bestK = k; }
+        }
+        if(bestK < 0){
+          for(let k=0;k<4;k++){
+            const d = ORDER[k], nx = aiWrap(gx + d.x, gy + d.y), ny = gy + d.y;
+            if(ny>=0&&ny<ROWS&&nx>=0&&nx<COLS&&!blocked(nx,ny)){ bestK = k; break; }
+          }
+        }
+        if(bestK >= 0){ g.dx = ORDER[bestK].x; g.dy = ORDER[bestK].y; } else break;
+      }
+      let d;
+      if(g.dx){ const tg = atC ? gx + g.dx : (g.dx > 0 ? Math.ceil(g.x) : Math.floor(g.x)); d = Math.abs(tg - g.x); }
+      else { const tg = atC ? gy + g.dy : (g.dy > 0 ? Math.ceil(g.y) : Math.floor(g.y)); d = Math.abs(tg - g.y); }
+      if(d < 1e-5) d = 1;
+      const step = Math.min(rem, d);
+      g.x += g.dx * step; g.y += g.dy * step; rem -= step;
+      if(g.x < -0.5) g.x += COLS; else if(g.x >= COLS - 0.5) g.x -= COLS;
+    }
+  };
+
+  for(let step=0;step<8;step++){
+    let nx = aiWrap(px + pdx, py + pdy), ny = py + pdy;
+    if(step > 0){
+      const id = py * COLS + px;
+      let bestK = -1, bestVal = -1e9;
+      for(let k=0;k<4;k++){
+        const v = aiNb[id*4 + k];
+        if(v < 0) continue;
+        const d = ORDER[k];
+        if(d.x === -pdx && d.y === -pdy && aiDeg[id] > 1) continue;
+        const vr = (v / COLS) | 0, vc = v - vr * COLS;
+        let minG = 99;
+        for(const g of sg){
+          if(g.state !== 'active' || (g.fright && simT < G.frightTime - 0.55)) continue;
+          let dx = vc - g.x; if(Math.abs(dx) > COLS/2) dx -= Math.sign(dx)*COLS;
+          const dist = Math.hypot(dx, vr - g.y);
+          if(dist < minG) minG = dist;
+        }
+        const val = minG * 2.2 + Math.min(aiGhostTime[v], 3.0) + (aiDeg[v] >= 3 ? 0.5 : 0);
+        if(val > bestVal){ bestVal = val; bestK = k; }
+      }
+      if(bestK >= 0){ pdx = ORDER[bestK].x; pdy = ORDER[bestK].y; nx = aiWrap(px + pdx, py + pdy); ny = py + pdy; }
+      else break;
+    }
+    const ox = px, oy = py;
+    let dxP = nx - ox; if(Math.abs(dxP) > COLS/2) dxP -= Math.sign(dxP)*COLS;
+    const dyP = ny - oy;
+    for(let sub=1;sub<=2;sub++){
+      const hdt = stepDt * 0.5;
+      simT += hdt;
+      const spx = ox + dxP * (sub * 0.5), spy = oy + dyP * (sub * 0.5);
+      for(const g of sg) stepGhost(g, hdt);
+      if(simT < G.shieldInvuln - 0.25) continue;
+      for(const g of sg){
+        if(g.state !== 'active') continue;
+        if(g.fright && simT < G.frightTime - 0.60) continue;
+        let dx = spx - g.x; if(Math.abs(dx) > COLS/2) dx -= Math.sign(dx)*COLS;
+        const dist = Math.hypot(dx, spy - g.y);
+        if(dist < minClear) minClear = dist;
+      }
+    }
+    px = nx; py = ny;
+    if(minClear < 0.90) break;
+  }
+  return minClear;
+}
+
+/* Multi-Source Safe Reverse BFS from ALL remaining dots so EVERY safe candidate has exact dot distance */
+function aiBuildSafeDotField(allowPellet){
+  aiDotDist.fill(999);
+  let head = 0, tail = 0;
+  for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){
+    const ch = G.grid[r][c];
+    if(ch !== '.' && !(allowPellet && ch === 'o')) continue;
+    const id = r * COLS + c;
+    if(aiGhostTime[id] <= 0.55) continue;
+    aiDotDist[id] = 0; aiQ[tail++] = id;
+  }
+  let safePass = tail > 0;
+  if(!safePass){
+    for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){
+      const ch = G.grid[r][c];
+      if(ch !== '.' && ch !== 'o') continue;
+      const id = r * COLS + c;
+      aiDotDist[id] = 0; aiQ[tail++] = id;
+    }
+  }
+  while(head < tail){
+    const u = aiQ[head++], nd = aiDotDist[u] + 1;
+    const base = u * 4;
+    for(let k=0;k<4;k++){
+      const v = aiNb[base + k];
+      if(v < 0 || aiDotDist[v] <= nd) continue;
+      if(safePass && aiGhostTime[v] <= 0.45) continue;
+      aiDotDist[v] = nd;
+      if(tail < 2047) aiQ[tail++] = v;
+    }
+  }
+}
+
+function aiScanHardObjectives(cx, cy, pacSpd, margin){
+  aiPacDist.fill(999); aiFirstDir.fill(-1);
+  const stepDt = 1 / (pacSpd * 0.88);
+  const startId = cy * COLS + cx;
+  aiPacDist[startId] = 0;
+  let head = 0, tail = 0;
+  for(let k=0;k<4;k++){
+    const nid = aiNb[startId*4 + k];
+    if(nid < 0) continue;
+    if(aiGhostTime[nid] <= stepDt + margin || aiGhostTime[startId] <= stepDt + 0.12) continue;
+    aiPacDist[nid] = 1; aiFirstDir[nid] = k; aiQ[tail++] = nid;
+  }
+  const res = {pelletDir:-1,pelletDist:999,frightDir:-1,frightDist:999,powDir:-1,powDist:999,fruitDir:-1,fruitDist:999,tunDir:-1,tunDist:999};
+  const frightIds = [];
+  if(G.frightTime > 1.65){
+    for(const g of ghosts) if(g.state === 'active' && g.fright){
+      const gr = Math.max(0, Math.min(ROWS - 1, Math.round(g.y)));
+      const gc = aiWrap(Math.round(g.x), gr);
+      frightIds.push(gr * COLS + gc);
+    }
+  }
+  const powId = G.powerup ? (G.powerup.y * COLS + G.powerup.x) : -1;
+  const fruitId = G.fruit ? (FRUIT_SPOT.y * COLS + Math.round(FRUIT_SPOT.x)) : -1;
+
+  while(head < tail){
+    const u = aiQ[head++], d = aiPacDist[u], fd = aiFirstDir[u];
+    const tu = d * stepDt;
+    const r = (u / COLS) | 0, c = u - r * COLS;
+    if(G.grid[r][c] === 'o' && d < res.pelletDist){ res.pelletDist = d; res.pelletDir = fd; }
+    if(frightIds.length && d < res.frightDist && tu + 1.25 < G.frightTime){
+      for(let i=0;i<frightIds.length;i++) if(frightIds[i]===u){ res.frightDist = d; res.frightDir = fd; break; }
+    }
+    if(u === powId && d < res.powDist && tu + 0.50 < G.powerup.t){ res.powDist = d; res.powDir = fd; }
+    if(u === fruitId && d < res.fruitDist && tu + 0.50 < G.fruit.t){ res.fruitDist = d; res.fruitDir = fd; }
+    if(r === TUNNEL_ROW && (c === 0 || c === COLS - 1) && d < res.tunDist){ res.tunDist = d; res.tunDir = fd; }
+
+    const nt = (d + 1) * stepDt;
+    if(aiGhostTime[u] <= nt + 0.12) continue;
+    const base = u * 4;
+    for(let k=0;k<4;k++){
+      const v = aiNb[base + k];
+      if(v < 0 || aiPacDist[v] <= d + 1) continue;
+      if(aiGhostTime[v] <= nt + margin) continue;
+      aiPacDist[v] = d + 1; aiFirstDir[v] = fd;
+      if(tail < 2047) aiQ[tail++] = v;
+    }
+  }
+  return res;
 }
 
 function aiBuildGhostMap(){
@@ -1471,7 +1951,7 @@ function aiBuildGhostMap(){
   }
 }
 
-function aiSafeSpace(sc,sr,hardMode){
+function aiSafeSpace(sc,sr){
   sc=aiWrap(sc,sr);
   if(sc<0||sc>=COLS||sr<0||sr>=ROWS||blocked(sc,sr)) return {space:0,pellet:false,maxGd:0};
   const sid=sr*COLS+sc;
@@ -1479,12 +1959,9 @@ function aiSafeSpace(sc,sr,hardMode){
   if(!shielded && aiGhostDist[sid]<=1) return {space:0,pellet:false,maxGd:0};
   aiSafeVis.fill(0);
   let head=0, tail=0, count=0, hasPellet=false, maxGd=aiGhostDist[sid];
-  const qStep=new Int16Array(64);
-  const qPos=new Int16Array(64);
-  aiSafeVis[sid]=1; qPos[tail]=sid; qStep[tail++]=1;
-  const cap=hardMode?44:22;
-  while(head<tail && count<cap){
-    const id=qPos[head], st=qStep[head++];
+  aiSafeVis[sid]=1; aiSafeStep[sid]=1; aiQ[tail++]=sid;
+  while(head<tail && count<24){
+    const id=aiQ[head++], st=aiSafeStep[id];
     count++;
     const r=(id/COLS)|0, c=id-r*COLS;
     if(G.grid[r][c]==='o') hasPellet=true;
@@ -1496,8 +1973,7 @@ function aiSafeSpace(sc,sr,hardMode){
       if(aiSafeVis[nid]) continue;
       const nst=st+1;
       if(!shielded && aiGhostDist[nid]<=nst+1) continue;
-      aiSafeVis[nid]=1;
-      if(tail<64){ qPos[tail]=nid; qStep[tail++]=nst; }
+      aiSafeVis[nid]=1; aiSafeStep[nid]=nst; aiQ[tail++]=nid;
     }
   }
   return {space:count,pellet:hasPellet,maxGd};
@@ -1550,6 +2026,59 @@ function aiScanObjectives(cx,cy,requireSafe){
 function aiMidCorridorCheck(){
   const sk=settings.aiSkill;
   if(sk==='easy' || !pac || (!pac.dir.x && !pac.dir.y)) return;
+
+  /* HARDEST AI: Continuous Anti-Pincer Mid-Corridor Guard + Safe Corner-Cutting */
+  if(sk==='hard'){
+    aiEnsureGraph();
+    if(aiPlannedTile >= 0 && aiPlannedDir){
+      const pr = (aiPlannedTile / COLS) | 0, pc = aiPlannedTile - pr * COLS;
+      let dx = pc - pac.x; if(Math.abs(dx) > COLS/2) dx -= Math.sign(dx)*COLS;
+      const dist = Math.abs(dx) + Math.abs(pr - pac.y);
+      if(dist < 0.34 && dist > 0.01){
+        const tr = pr + aiPlannedDir.y, tc = aiWrap(pc + aiPlannedDir.x, tr);
+        if(tr>=0 && tr<ROWS && !blocked(tc, tr) && aiGhostTime[tr*COLS + tc] > 0.72 && !aiEdgeFatal(pac.x, pac.y, tc, tr, 0.22)){
+          pac.next = {x: aiPlannedDir.x, y: aiPlannedDir.y};
+        }
+      }
+    }
+    if(G.freezeTime > 0.45 || G.shieldInvuln > 0.5) return;
+    let nearDanger = false;
+    for(const g of ghosts){
+      if(g.state==='leaving' && g.y < 12.6){ nearDanger = true; break; }
+      if(g.state!=='active' || (g.fright && G.frightTime > 1.05)) continue;
+      let dx = g.x - pac.x; if(Math.abs(dx) > COLS/2) dx -= Math.sign(dx)*COLS;
+      if(Math.abs(dx) + Math.abs(g.y - pac.y) < 8.5){ nearDanger = true; break; }
+    }
+    if(!nearDanger || G.time - aiLastCheckAt < 0.04) return;
+    aiLastCheckAt = G.time;
+    const fx = pac.dir.x > 0 ? Math.ceil(pac.x - 1e-3) : pac.dir.x < 0 ? Math.floor(pac.x + 1e-3) : Math.round(pac.x);
+    const fy = pac.dir.y > 0 ? Math.ceil(pac.y - 1e-3) : pac.dir.y < 0 ? Math.floor(pac.y + 1e-3) : Math.round(pac.y);
+    const fwc = aiWrap(fx, fy);
+    const bx = pac.dir.x > 0 ? Math.floor(pac.x + 1e-3) : pac.dir.x < 0 ? Math.ceil(pac.x - 1e-3) : Math.round(pac.x);
+    const by = pac.dir.y > 0 ? Math.floor(pac.y + 1e-3) : pac.dir.y < 0 ? Math.ceil(pac.y - 1e-3) : Math.round(pac.y);
+    const bwc = aiWrap(bx, by);
+    if(fy<0||fy>=ROWS||by<0||by>=ROWS) return;
+    const fId = fy * COLS + fwc, bId = by * COLS + bwc;
+    if(fId === bId || !aiWalk[fId] || !aiWalk[bId]) return;
+    aiBuildGhostTimeMap();
+    const pacSpd = aiPacSpeed();
+    const fDist = Math.max(0.04, Math.abs(fx - pac.x) + Math.abs(fy - pac.y));
+    const bDist = Math.max(0.04, Math.abs(bx - pac.x) + Math.abs(by - pac.y));
+    const fEv = aiEvalTerritory(bId, fwc, fy, pacSpd, fDist / pacSpd, 0.34, pac.x, pac.y);
+    const bEv = aiEvalTerritory(fId, bwc, by, pacSpd, bDist / pacSpd, 0.34, pac.x, pac.y);
+    const urgentDodge = fEv.fatal && !bEv.fatal;
+    const trapDodge = (G.time - aiLastRevAt > 0.22) && !bEv.fatal && fEv.pelletTime > 0.75 && (
+      (fEv.safeArea < 24 && bEv.safeArea >= fEv.safeArea + 24) ||
+      (fEv.immSlack < 0.36 && bEv.immSlack > fEv.immSlack + 0.28 && bEv.safeArea >= fEv.safeArea)
+    );
+    if(urgentDodge || trapDodge){
+      pac.next = {x: -pac.dir.x, y: -pac.dir.y};
+      aiPlannedTile = -1; aiPlannedDir = null; aiLastRevAt = G.time;
+    }
+    return;
+  }
+
+  /* MEDIUM AI mid-corridor straight-line check */
   if(G.freezeTime>0.5 || G.shieldTime>0 || G.shieldInvuln>0.6) return;
   const px=pac.x, py=pac.y, dx=pac.dir.x, dy=pac.dir.y;
   let aheadThreat=99, behindThreat=99;
@@ -1576,18 +2105,18 @@ function aiMidCorridorCheck(){
       }
     }
   }
-  const trig=sk==='hard'?3.4:2.3;
-  if(aheadThreat<trig && behindThreat>aheadThreat+.8){
+  if(aheadThreat<2.3 && behindThreat>aheadThreat+.8){
     pac.next={x:-dx,y:-dy};
   }
 }
 
 function aiDecidePac(e,cx,cy){
   const sk=settings.aiSkill;
+  cx = aiWrap(cx, cy);
   const opts=[];
   for(let k=0;k<4;k++){
     const d=ORDER[k], nc=aiWrap(cx+d.x,cy+d.y), nr=cy+d.y;
-    if(nc>=0&&nc<COLS&&nr>=0&&nr<ROWS&&!blocked(nc,nr)) opts.push({k,d,nc,nr});
+    if(nc>=0&&nc<COLS&&nr>=0&&nr<ROWS&&!blocked(nc,nr)) opts.push({k,d,nc,nr,id:nr*COLS+nc});
   }
   if(!opts.length){ e.dir={x:0,y:0}; return; }
   const curId=cy*COLS+cx;
@@ -1615,65 +2144,156 @@ function aiDecidePac(e,cx,cy){
     e.dir={x:best.d.x,y:best.d.y}; e.next={x:best.d.x,y:best.d.y}; return;
   }
 
-  /* MEDIUM & HARDEST AI: Full BFS Ghost Danger + Safe-Space Lookahead + Multi-Goal Solver */
+  /* HARDEST AI: Lexicographical Full-Maze Territory Gate + Exact Ghost Rollout + Fast Dot Sweeper */
+  if(sk==='hard'){
+    aiBuildGhostTimeMap();
+    const pacSpd = aiPacSpeed();
+    const stepDt = 1 / (pacSpd * 0.88);
+    const curGt = aiGhostTime[curId];
+    const rev = {x:-e.dir.x, y:-e.dir.y};
+
+    let nearbyGhosts = 0, runSim = false;
+    for(const g of ghosts){
+      if(g.state==='leaving' && g.y < 12.8) runSim = true;
+      if(g.state==='active' && (!g.fright || G.frightTime < 1.3)){
+        let dx = g.x - cx; if(Math.abs(dx) > COLS/2) dx -= Math.sign(dx)*COLS;
+        const md = Math.abs(dx) + Math.abs(g.y - cy);
+        if(md < 10.5) runSim = true;
+        if(md < 8.5) nearbyGhosts++;
+      }
+    }
+
+    let margin = 0.34;
+    let evals = opts.map(o => {
+      const ev = aiEvalTerritory(curId, o.nc, o.nr, pacSpd, stepDt, margin, cx, cy);
+      const simClear = runSim ? aiSimClearance(cx, cy, o.d, pacSpd) : 9.9;
+      return Object.assign({}, o, ev, {simClear, simFatal: simClear < 0.96});
+    });
+    if(!evals.some(v => !v.fatal && !v.simFatal && v.safeArea >= 18)){
+      margin = 0.14;
+      evals = opts.map(o => {
+        const ev = aiEvalTerritory(curId, o.nc, o.nr, pacSpd, stepDt, margin, cx, cy);
+        const simClear = runSim ? aiSimClearance(cx, cy, o.d, pacSpd) : 9.9;
+        return Object.assign({}, o, ev, {simClear, simFatal: simClear < 0.90});
+      });
+    }
+
+    let bestArea = 0;
+    for(const v of evals) if(!v.fatal && !v.simFatal && v.safeArea > bestArea) bestArea = v.safeArea;
+
+    /* STEP 1: STRICT SAFETY GATE — never enter a closing quadrant cage or pincer */
+    const areaFloor = Math.max(40, Math.floor(bestArea * 0.56));
+    const openSafe = evals.filter(v => !v.fatal && !v.simFatal && v.safeArea >= areaFloor && v.immSlack >= 0.46);
+    const midSafe  = evals.filter(v => !v.fatal && !v.simFatal && v.safeArea >= Math.max(18, Math.floor(bestArea * 0.65)));
+    const rescue   = evals.filter(v => !v.fatal && (v.pelletTime < 1.5 || v.powTime < 1.5));
+    const alive    = evals.filter(v => !v.fatal && !v.simFatal);
+    const nonFatal = evals.filter(v => !v.fatal);
+    const isSafeMode = openSafe.length > 0;
+    const candidates = openSafe.length ? openSafe : rescue.length ? rescue : midSafe.length ? midSafe : alive.length ? alive : nonFatal.length ? nonFatal : evals;
+
+    const baitPellet = (!isSafeMode || curGt < 1.05 || nearbyGhosts >= 2 || G.dotsLeft <= 10);
+    aiBuildSafeDotField(baitPellet || G.dotsLeft <= 6);
+    const obj = aiScanHardObjectives(cx, cy, pacSpd, margin);
+
+    let best = candidates[0], bestSc = -1e12;
+    for(const o of candidates){
+      let sc = 0;
+      if(!isSafeMode){
+        /* EMERGENCY EVASION MODE: Pure survival, pellet/shield grab, or tunnel shake-off */
+        if(o.fatal) sc -= 1e8;
+        if(o.simFatal) sc -= 5e6;
+        sc += o.safeArea * 32 + Math.min(o.simClear, 4.5) * 420 + Math.min(o.immSlack, 2.0) * 350 + Math.min(o.maxSlack, 3.0) * 180;
+        if(o.pelletTime < 1.8) sc += 3200 - o.pelletTime * 600;
+        if(o.powTime < 1.8) sc += 2400 - o.powTime * 500;
+        if(o.tunTime < 1.5) sc += 900 - o.tunTime * 220;
+      } else {
+        /* SAFE MODE: All candidates are verified open & untrapable -> LASER-FOCUSED FAST CLEAR! */
+        const dd = aiDotDist[o.id];
+        if(dd < 900) sc += 1200 - dd * 42;
+        const ch = G.grid[o.nr][o.nc];
+        if(ch === '.'){
+          sc += 180;
+          /* Slight bonus for outer/tail dots so we sweep corners cleanly in 1 pass */
+          let dotNbs = 0;
+          for(let k=0;k<4;k++){ const v=aiNb[o.id*4+k]; if(v>=0 && G.grid[(v/COLS)|0][v%COLS]==='.') dotNbs++; }
+          if(dotNbs <= 1) sc += 35;
+        } else if(ch === 'o'){
+          sc += baitPellet ? 520 : (G.dotsLeft > 12 ? -160 : 120);
+        }
+
+        /* High-value safe tactical bonuses */
+        if(baitPellet && obj.pelletDir === o.k && obj.pelletDist <= 9) sc += 760 - obj.pelletDist * 30;
+        else if(obj.frightDir === o.k && obj.frightDist <= 14) sc += 680 - obj.frightDist * 28;
+        else if(obj.powDir === o.k && obj.powDist <= 14) sc += 560 - obj.powDist * 22;
+        else if(obj.fruitDir === o.k && obj.fruitDist <= 11) sc += 360 - obj.fruitDist * 18;
+
+        /* Gentle safety tie-breaker (NEVER overpowers dot-clearing!) */
+        sc += Math.min(o.immSlack, 1.4) * 35 + Math.min(o.safeArea, 180) * 0.25;
+        if(o.nr === 11 && o.nc >= 12 && o.nc <= 15 && curGt < 2.2) sc -= 140;
+
+        /* Clean straight-line momentum & anti-oscillation */
+        if(o.d.x === e.dir.x && o.d.y === e.dir.y) sc += 26;
+        else if(o.d.x === rev.x && o.d.y === rev.y) sc -= 48;
+        let visits = 0; for(let i=0;i<aiRecent.length;i++) if(aiRecent[i] === o.id) visits++;
+        sc -= visits * 24;
+      }
+      if(sc > bestSc){ bestSc = sc; best = o; }
+    }
+
+    e.dir = {x: best.d.x, y: best.d.y};
+    e.next = {x: best.d.x, y: best.d.y};
+
+    /* Pre-plan 1 tile ahead for superhuman corner-cutting */
+    aiPlannedTile = -1; aiPlannedDir = null;
+    const nBase = best.id * 4;
+    let perpSafe = [], straightOpen = false;
+    for(let k=0;k<4;k++){
+      const v = aiNb[nBase + k];
+      if(v < 0) continue;
+      const d = ORDER[k];
+      if(d.x === -best.d.x && d.y === -best.d.y) continue;
+      if(d.x === best.d.x && d.y === best.d.y){ straightOpen = true; continue; }
+      if(aiGhostTime[v] > 2 * stepDt + 0.60) perpSafe.push({k, d, v});
+    }
+    if(!straightOpen && perpSafe.length === 1){
+      aiPlannedTile = best.id; aiPlannedDir = perpSafe[0].d;
+    }
+    return;
+  }
+
+  /* MEDIUM AI: Solid Tactical BFS */
   aiBuildGhostMap();
-  const hard = sk==='hard';
   const curGd = aiGhostDist[curId];
   const obj = aiScanObjectives(cx,cy,true);
   const fallbackObj = (obj.dotDir<0 && obj.pelletDir<0) ? aiScanObjectives(cx,cy,false) : obj;
   const rev={x:-e.dir.x,y:-e.dir.y};
-
   const evals = opts.map(o=>{
-    const id=o.nr*COLS+o.nc;
-    const gd=aiGhostDist[id];
-    const sp=aiSafeSpace(o.nc,o.nr,hard);
-    return Object.assign({},o,{id,gd,space:sp.space,hasPellet:sp.pellet,maxGd:sp.maxGd});
+    const gd=aiGhostDist[o.id];
+    const sp=aiSafeSpace(o.nc,o.nr);
+    return Object.assign({},o,{gd,space:sp.space,hasPellet:sp.pellet,maxGd:sp.maxGd});
   });
-
   let candidates=evals;
-  if(hard){
-    const wide=evals.filter(v=>v.space>=14);
-    const mid=evals.filter(v=>v.space>=5);
-    const alive=evals.filter(v=>v.space>=1);
-    candidates = wide.length ? wide : mid.length ? mid : alive.length ? alive : evals;
-  } else {
-    const safe=evals.filter(v=>v.gd>=3);
-    if(safe.length) candidates=safe;
-  }
-
+  const safe=evals.filter(v=>v.gd>=3);
+  if(safe.length) candidates=safe;
   let best=candidates[0], bestSc=-1e12;
   for(const o of candidates){
-    let sc=0;
-    /* Survival & anti-trap foundation */
-    if(hard){
-      sc += Math.min(o.space, 40) * 14;
-      sc += Math.min(o.gd, 12) * 18;
-      if(o.gd<=2 && G.shieldTime<=0 && G.freezeTime<=0.6) sc -= 8000;
-      else if(o.gd<=3 && G.shieldTime<=0 && G.freezeTime<=0.6) sc -= 900;
-    } else {
-      sc += Math.min(o.space, 18) * 6 + Math.min(o.gd, 8) * 12;
-      if(o.gd<=2 && G.shieldTime<=0 && G.freezeTime<=0.6) sc -= 2000;
-    }
-
-    /* Tactical Priorities */
-    const dangerClose = curGd <= (hard?6:5);
-    if(dangerClose && obj.pelletDir===o.k && obj.pelletDist<=9) sc += hard?560:320;
-    else if(obj.frightDir===o.k && obj.frightDist<=(hard?16:9)) sc += (hard?460:280) - obj.frightDist*8;
-    else if(obj.powDir===o.k && obj.powDist<=18) sc += (hard?390:240) - obj.powDist*6;
-    else if(obj.fruitDir===o.k && obj.fruitDist<=15) sc += (hard?290:180) - obj.fruitDist*5;
+    let sc = Math.min(o.space, 18) * 6 + Math.min(o.gd, 8) * 12;
+    if(o.gd<=2 && G.shieldTime<=0 && G.freezeTime<=0.6) sc -= 2000;
+    const dangerClose = curGd <= 5;
+    if(dangerClose && obj.pelletDir===o.k && obj.pelletDist<=9) sc += 320;
+    else if(obj.frightDir===o.k && obj.frightDist<=9) sc += 280 - obj.frightDist*8;
+    else if(obj.powDir===o.k && obj.powDist<=18) sc += 240 - obj.powDist*6;
+    else if(obj.fruitDir===o.k && obj.fruitDist<=15) sc += 180 - obj.fruitDist*5;
     else if(obj.dotDir===o.k) sc += 240;
     else if(obj.pelletDir===o.k) sc += (dangerClose || G.dotsLeft<=18) ? 235 : 175;
     else if(fallbackObj.dotDir===o.k) sc += 110;
     else if(fallbackObj.pelletDir===o.k) sc += 100;
-
-    /* Immediate tile value & anti-oscillation */
     const ch=G.grid[o.nr][o.nc];
     if(ch==='.') sc += 24;
     else if(ch==='o') sc += (dangerClose || G.dotsLeft<=14) ? 65 : 14;
     if(o.d.x===rev.x && o.d.y===rev.y && curGd>=5) sc -= 22;
     let visits=0; for(let i=0;i<aiRecent.length;i++) if(aiRecent[i]===o.id) visits++;
-    sc -= visits * 10;
-    if(!hard) sc += Math.random()*18;
+    sc -= visits * 10 + Math.random()*16;
     if(sc>bestSc){ bestSc=sc; best=o; }
   }
   e.dir={x:best.d.x,y:best.d.y};
@@ -2186,13 +2806,13 @@ function updateMenu(){
   const btnRes=$('#btnResumeRun');
   if(btnRes){
     btnRes.style.display=run?'':'none';
-    if(run) btnRes.textContent='▶ RESUME LVL '+run.level+' ('+run.score+')';
+    if(run) btnRes.textContent='▶ RESUME L'+run.level+' ('+run.score+')';
   }
   const btn=$('#btnContinue');
+  const showCont=G.maxLevel>1 && settings.mode==='classic';
   if(btn){
-    const show=G.maxLevel>1 && settings.mode==='classic';
-    btn.style.display=show?'':'none';
-    if(show) btn.textContent='▶ START LVL '+G.maxLevel;
+    btn.style.display=showCont?'':'none';
+    if(showCont) btn.textContent='▶ START LVL '+G.maxLevel;
   }
   const btnPlay=$('#btnPlay');
   if(btnPlay){
@@ -2201,12 +2821,14 @@ function updateMenu(){
   const btnUrl=$('#btnUrlSeed');
   if(btnUrl){
     btnUrl.style.display=urlSeed?'':'none';
-    if(urlSeed) btnUrl.textContent='▶ PLAY SEED '+urlSeed;
+    if(urlSeed) btnUrl.textContent='▶ SEED '+urlSeed;
   }
+  const qr=$('#menuQuickRow');
+  if(qr) qr.style.display=(urlSeed||run||showCont)?'flex':'none';
   const ma=$('#menuAiSkill'); if(ma) ma.textContent=AI_LABELS[settings.aiSkill];
   const b=$('#menuBest'); if(b) b.textContent=G.maxLevel;
   const dBest=career.dailyBest[todayKey()]||0;
-  const md=$('#menuDaily'); if(md) md.textContent=dBest>0?String(dBest):'NOT PLAYED';
+  const md=$('#menuDaily'); if(md) md.textContent=dBest>0?String(dBest):'—';
   const desc=$('#modeDesc'); if(desc) desc.textContent=MODE_DESCS[settings.mode]||MODE_DESCS.classic;
   document.querySelectorAll('.mode-btn').forEach(el=>{
     const on=el.dataset.mode===settings.mode;

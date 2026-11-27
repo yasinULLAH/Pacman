@@ -74,7 +74,7 @@ if (workbox) {
     },
     {
         "url": "index.html",
-        "revision": "7ef67ef5ef8848b379b3ea755ff3add2"
+        "revision": "d72a6fedb8f872dbbeb1d66a22a6e527"
     },
     {
         "url": "logo.png",
@@ -106,7 +106,7 @@ if (workbox) {
     },
     {
         "url": "sw.js",
-        "revision": "b1b3e17becea1e2efcf2a29e4dcac59a"
+        "revision": "3e731862891175db3b45be647dbab414"
     },
     {
         "url": "desktop/main.js",
