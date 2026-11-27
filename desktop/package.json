@@ -1,0 +1,42 @@
+{
+  "name": "pacman-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PAC-MAN by Yasin Ullah — portable desktop build",
+  "author": "Yasin Ullah",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "31.7.7",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.yasinullah.pacman",
+    "productName": "PAC-MAN",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "PAC-MAN-${version}-portable.exe"
+    }
+  }
+}

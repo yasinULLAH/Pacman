@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+*.jks binary
+*.png binary
+*.woff2 binary
+*.exe binary
+*.apk binary

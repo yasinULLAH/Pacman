@@ -1,0 +1,11 @@
+{
+  "appId": "com.yasinullah.pacman",
+  "appName": "PAC-MAN",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
