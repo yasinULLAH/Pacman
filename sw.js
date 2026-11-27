@@ -66,7 +66,7 @@ if (workbox) {
     },
     {
         "url": "index.html",
-        "revision": "70e84587638a63c90816a3a9c4da33e9"
+        "revision": "490a00933c218ae000cdb8079c62744f"
     },
     {
         "url": "logo.png",
@@ -78,7 +78,7 @@ if (workbox) {
     },
     {
         "url": "offline.html",
-        "revision": "e44c2a14d302044a1563011533ecb34c"
+        "revision": "ad17d01f02bb01615fbc0509f5aee82a"
     },
     {
         "url": "package-lock.json",
@@ -94,7 +94,7 @@ if (workbox) {
     },
     {
         "url": "sw.js",
-        "revision": "692af7446bb08dbed86806fea6646b63"
+        "revision": "960f32e4abcc85ba25183741e23a7e4b"
     },
     {
         "url": "desktop/main.js",
