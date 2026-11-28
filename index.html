@@ -337,7 +337,7 @@ input[type=range]{width:125px;accent-color:var(--gold)}
 <h2>HOW TO PLAY</h2>
 <div class="txt">
 <b>GOAL:</b> Clear every dot while dodging ghosts. Every level builds a brand-new procedural maze &amp; neon colour theme.<br/><br/>
-<b>MOBILE:</b> Swipe anywhere, slide on the D-Pad, or switch to the Virtual Joystick in Settings.<br/>
+<b>MOBILE:</b> Tap in the direction you want to go, swipe anywhere, slide on the D-Pad, or switch to the Virtual Joystick in Settings.<br/>
 <b>DESKTOP:</b> Arrows / WASD / Gamepad · <b>P/ESC</b> Pause · <b>M</b> Mute · <b>F</b> Fullscreen · <b>R</b> Restart.<br/><br/>
 <b>MODES:</b> <b>CLASSIC</b> endless arcade · <b>BLITZ</b> 2-min time attack (+20s/lvl, -5s death) · <b>DAILY</b> same maze for everyone today · <b>CHILL</b> relaxed infinite lives.
 </div>
@@ -790,7 +790,7 @@ const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
 const prefersReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const rawSettings = Store.get('settings', {});
 const settings = Object.assign(
-  {sound:true,siren:true,volume:.7,dpad:isTouch,control:isTouch?'dpad':'off',dpadPos:'center',difficulty:'normal',powerups:true,ghostBanish:true,ghostRespawn:'never',aiSkill:'hard',vibrate:true,crt:false,shake:!prefersReducedMotion,arrow:true,swipe:'med',mode:'classic'},
+  {sound:true,siren:true,volume:.7,dpad:isTouch,control:isTouch?'dpad':'off',dpadPos:'center',difficulty:'normal',powerups:true,ghostBanish:true,ghostRespawn:'classic',aiSkill:'hard',vibrate:true,crt:false,shake:!prefersReducedMotion,arrow:true,swipe:'med',mode:'classic'},
   rawSettings && typeof rawSettings==='object' ? rawSettings : {}
 );
 if(!CTRL_MODES.includes(settings.control)) settings.control = settings.dpad ? 'dpad' : 'off';
@@ -1084,15 +1084,62 @@ function pacDecide(e,cx,cy){
 function currentMode(){ return G.modeIndex%2===0?'scatter':'chase'; }
 function isElroy(){ return G.dotsLeft<=G.spec.elroy; }
 
+/* ---- Exact maze path distance (all-pairs BFS, built once per maze) so ghosts hunt instead of hugging walls ---- */
+const CELL_COUNT = COLS*ROWS;
+const wrapCol = c => ((c % COLS) + COLS) % COLS;
+let ghostPath = null;
+function buildGhostPathTable(){
+  aiEnsureGraph();
+  ghostPath = new Int16Array(CELL_COUNT*CELL_COUNT).fill(-1);
+  const q=new Int32Array(CELL_COUNT);
+  for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){
+    const fromId=r*COLS+c;
+    if(!aiWalk[fromId]) continue;
+    const base=fromId*CELL_COUNT;
+    let head=0, tail=0;
+    ghostPath[base+fromId]=0; q[tail++]=fromId;
+    while(head<tail){
+      const id=q[head++], nd=ghostPath[base+id]+1, nb=id*4;
+      for(let k=0;k<4;k++){
+        const nid=aiNb[nb+k];
+        if(nid<0 || ghostPath[base+nid]>=0) continue;
+        ghostPath[base+nid]=nd; q[tail++]=nid;
+      }
+    }
+  }
+}
+function nearestOpenTile(x,y){
+  const tx=Math.round(x), ty=Math.round(y);
+  if(ty>=0 && ty<ROWS){
+    const c=wrapCol(tx);
+    if(!blocked(c,ty)) return {x:c,y:ty};
+  }
+  for(let rad=1;rad<=8;rad++){
+    for(let dy=-rad;dy<=rad;dy++) for(let dx=-rad;dx<=rad;dx++){
+      if(Math.max(Math.abs(dx),Math.abs(dy))!==rad) continue;
+      const ny=ty+dy; if(ny<0||ny>=ROWS) continue;
+      const nx=wrapCol(tx+dx);
+      if(!blocked(nx,ny)) return {x:nx,y:ny};
+    }
+  }
+  return null;
+}
+function ghostPathDist(cx,cy,tx,ty){
+  const to=nearestOpenTile(tx,ty);
+  if(!to) return Math.hypot(cx-tx,cy-ty);
+  const d=ghostPath ? ghostPath[(to.y*COLS+to.x)*CELL_COUNT + (cy*COLS+cx)] : -1;
+  return d>=0 ? d : Math.hypot(cx-to.x,cy-to.y)+6;
+}
+
 function ghostTarget(g){
   if(g.state==='eaten') return {x:13,y:11};
   const pt={x:Math.round(pac.x),y:Math.round(pac.y)}, pd=pac.face;
   if(currentMode()==='scatter' && !(g.name==='blinky'&&isElroy())) return g.corner;
   switch(g.name){
-    case 'blinky': return pt;
+    case 'blinky': return {x:pt.x+pd.x*2,y:pt.y+pd.y*2};
     case 'pinky': return {x:pt.x+pd.x*4,y:pt.y+pd.y*4};
     case 'inky': { const p2={x:pt.x+pd.x*2,y:pt.y+pd.y*2}, b=ghosts[0]; return {x:p2.x*2-Math.round(b.x),y:p2.y*2-Math.round(b.y)}; }
-    case 'clyde': { const dx=pt.x-g.x, dy=pt.y-g.y; return dx*dx+dy*dy>64?pt:g.corner; }
+    case 'clyde': { const dx=pt.x-g.x, dy=pt.y-g.y; return dx*dx+dy*dy>36?pt:{x:pt.x+pd.x*2,y:pt.y+pd.y*2}; }
   }
   return pt;
 }
@@ -1110,7 +1157,11 @@ function ghostDecide(g,cx,cy){
   if(g.fright && g.state==='active') choice=opts[Math.floor(Math.random()*opts.length)];
   else {
     const t=ghostTarget(g); let best=Infinity;
-    for(const d of opts){ const dx=cx+d.x-t.x, dy=cy+d.y-t.y, dd=dx*dx+dy*dy; if(dd<best){best=dd;choice=d;} }
+    for(const d of opts){
+      const nx=wrapCol(cx+d.x), ny=cy+d.y;
+      const dd=ghostPathDist(nx,ny,t.x,t.y)*4 + Math.hypot(nx-t.x,ny-t.y)*.35;
+      if(dd<best){best=dd;choice=d;}
+    }
   }
   g.dir={x:choice.x,y:choice.y};
 }
@@ -1417,6 +1468,7 @@ function initLevel(){
   G.fruit=null; G.fruitFlags=[false,false]; G.powerups=[]; G.powerupSpawnTimer=3.5+Math.random()*2;
   G.levelDeaths=0; G.levelTime=0; G.perfectAwarded=false; G.elroyAlerted=false;
   clearPowerTimers();
+  buildGhostPathTable();
   applyTheme(); mazeKey='';
 }
 function resetPositions(afterDeath){
@@ -1635,7 +1687,7 @@ function aiSimStepGhost(g, dt, px, py, pfx, pfy, blinky, mode, dotsLeft, frightT
   else if(g.state === 'house' || g.state === 'leaving') sp = BASE * .5;
   else if(g.fright) sp = BASE * s.ghostF;
   else if(Math.round(g.y) === TUNNEL_ROW && (g.x < 5.5 || g.x > 21.5)) sp = BASE * s.tunnel;
-  else sp = aiGhostSpeed(g, dotsLeft) * 1.04;
+  else sp = aiGhostSpeed(g, dotsLeft) * 1.08;
   const dTot = sp * dt;
   const toward = (cur, tgt) => { const df = tgt - cur; return Math.abs(df) <= dTot ? tgt : cur + Math.sign(df) * dTot; };
 
@@ -1675,9 +1727,10 @@ function aiSimStepGhost(g, dt, px, py, pfx, pfy, blinky, mode, dotsLeft, frightT
         else { tx = g.corner.x; ty = g.corner.y; }
       } else if(mode === 'scatter' && !(g.name === 'blinky' && dotsLeft <= s.elroy)){
         tx = g.corner.x; ty = g.corner.y;
-      } else if(g.name === 'pinky'){ tx = px + pfx*4; ty = py + pfy*4; }
+      } else if(g.name === 'blinky'){ tx = px + pfx*2; ty = py + pfy*2; }
+      else if(g.name === 'pinky'){ tx = px + pfx*4; ty = py + pfy*4; }
       else if(g.name === 'inky' && blinky){ tx = (px + pfx*2)*2 - Math.round(blinky.x); ty = (py + pfy*2)*2 - Math.round(blinky.y); }
-      else if(g.name === 'clyde'){ const dd = (px-g.x)*(px-g.x)+(py-g.y)*(py-g.y); if(dd <= 64){ tx = g.corner.x; ty = g.corner.y; } }
+      else if(g.name === 'clyde'){ const dd = (px-g.x)*(px-g.x)+(py-g.y)*(py-g.y); if(dd <= 36){ tx = px + pfx*2; ty = py + pfy*2; } }
 
       let bestK = -1, bestD = 1e9;
       for(let k=0;k<4;k++){
@@ -1686,7 +1739,7 @@ function aiSimStepGhost(g, dt, px, py, pfx, pfy, blinky, mode, dotsLeft, frightT
         if(g.state === 'active' && !g.fright && (gy===11||gy===23) && (gx===12||gx===15) && d.y === -1) continue;
         const nx = aiWrap(gx + d.x, gy + d.y), ny = gy + d.y;
         if(ny<0||ny>=ROWS||nx<0||nx>=COLS||blocked(nx, ny)) continue;
-        const dd = (nx - tx)*(nx - tx) + (ny - ty)*(ny - ty);
+        const dd = ghostPathDist(nx, ny, tx, ty)*4 + Math.hypot(nx - tx, ny - ty)*.35;
         if(dd < bestD){ bestD = dd; bestK = k; }
       }
       if(bestK < 0){
@@ -1895,7 +1948,7 @@ function aiEvalLeaf(st){
     const dist = Math.hypot(dx, st.py - g.y);
     if(dist < leafMin) leafMin = dist;
   }
-  if(leafMin < 2.6) sc -= (2.6 - leafMin) * 420;
+  if(leafMin < 3.0) sc -= (3.0 - leafMin) * 480;
   let safeExits = 0;
   const base = st.id * 4;
   for(let k=0;k<4;k++){
@@ -1912,8 +1965,8 @@ function aiEvalLeaf(st){
     }
     if(ok) safeExits++;
   }
-  if(safeExits === 0 && st.shieldT <= 0) sc -= 2200;
-  else if(safeExits === 1 && leafMin < 4.0) sc -= 240;
+  if(safeExits === 0 && st.shieldT <= 0) sc -= 2600;
+  else if(safeExits === 1 && leafMin < 4.5) sc -= 320;
   if(aiDeg[st.id] >= 3 && leafMin < 5.0) sc += 85;
   return sc;
 }
@@ -3292,11 +3345,27 @@ document.addEventListener('keydown',e=>{
     else if(G.phase==='paused'){ e.preventDefault(); resume(); }
   }
 });
-let ts=null;
+let ts=null, tsMoved=false, tsTime=0;
+/* Tap-to-move: tap on a screen side of Pac-Man, and he turns that way */
+function tapDirAt(x,y){
+  if(!pac) return null;
+  const r=canvas.getBoundingClientRect();
+  if(!r.width || !r.height) return null;
+  const sx=r.width/COLS, sy=r.height/ROWS;
+  const dx=x-(r.left+(pac.x+.5)*sx), dy=y-(r.top+(pac.y+.5)*sy);
+  if(Math.abs(dx)<sx*.6 && Math.abs(dy)<sy*.6) return null;
+  return Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
+}
+function tapMove(x,y){
+  if(G.spectate || !['ready','playing','ghostEat','resuming'].includes(G.phase)) return;
+  const dir=tapDirAt(x,y);
+  if(!dir) return;
+  setDir(dir); flashSwipeHint(dir); vibrate(5);
+}
 document.addEventListener('touchstart',e=>{
   Sound.init();
   if(e.target.closest('button,input,textarea,.overlay.show,#controls')) { ts=null; return; }
-  const t=e.touches[0]; ts={x:t.clientX,y:t.clientY};
+  const t=e.touches[0]; ts={x:t.clientX,y:t.clientY}; tsMoved=false; tsTime=performance.now();
 },{passive:true});
 document.addEventListener('touchmove',e=>{
   if(e.target.closest('.overlay.show')) return;
@@ -3307,10 +3376,19 @@ document.addEventListener('touchmove',e=>{
   if(Math.max(Math.abs(dx),Math.abs(dy))>thresh){
     const dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
     setDir(dir); flashSwipeHint(dir); vibrate(5);
+    tsMoved=true;
     ts={x:t.clientX,y:t.clientY};
   }
 },{passive:false});
-document.addEventListener('touchend',()=>{ ts=null; });
+document.addEventListener('touchend',e=>{
+  const wasTap = !!ts && !tsMoved && (performance.now()-tsTime) < 400;
+  ts=null;
+  if(!wasTap) return;
+  const t=e.changedTouches && e.changedTouches[0];
+  if(!t) return;
+  if(e.target.closest('button,input,textarea,.overlay.show,#controls')) return;
+  tapMove(t.clientX,t.clientY);
+});
 let ms=null;
 canvas.addEventListener('mousedown',e=>{ ms={x:e.clientX,y:e.clientY}; });
 window.addEventListener('mouseup',e=>{

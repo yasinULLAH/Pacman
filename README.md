@@ -146,6 +146,7 @@ Difficulty affects the *whole* run and is saved with your settings. Changing it 
 ## 5. Controls
 
 ### Touch (phone / tablet)
+- **Tap** anywhere on the side of Pac-Man you want him to turn — a quick tap is enough, no pad needed.
 - **Swipe** anywhere on the maze to turn. Sensitivity is adjustable (Low 28 px, Medium 16 px, High 10 px).
 - **On-screen D-pad** — tap or slide a finger across it; the centre button pauses. Can be switched off, and can sit in the centre, left or right.
 - Tap **⏸** in the top bar to pause, **🔊** to mute, **⛶** for full screen.
