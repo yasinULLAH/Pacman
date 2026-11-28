@@ -70,11 +70,11 @@ if (workbox) {
     },
     {
         "url": "FEATURES.md",
-        "revision": "f307a662956b93534b6e9c6532c55672"
+        "revision": "9c4df38c4f9073892d1afad60adce00d"
     },
     {
         "url": "index.html",
-        "revision": "a631b85aef228d5d8864730869a95435"
+        "revision": "83ec2cea0c874d89d8374c8b56a21106"
     },
     {
         "url": "logo.png",
@@ -102,11 +102,11 @@ if (workbox) {
     },
     {
         "url": "README.md",
-        "revision": "33d88cfe9e854892a239bba2e2b02cff"
+        "revision": "4843b0556b73ebd1a059689435b7948b"
     },
     {
         "url": "sw.js",
-        "revision": "9fa50a1749572085ae9f07c40fe26c8d"
+        "revision": "a1c05379fb6bc053f2edb2610143e0a9"
     },
     {
         "url": "desktop/main.js",
