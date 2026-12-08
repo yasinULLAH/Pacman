@@ -236,7 +236,8 @@ input[type=range]{width:125px;accent-color:var(--gold)}
 }
 @media (min-width:700px){#app{max-width:640px}#score,#hiscore{font-size:14px}}
 </style>
-<link href="manifest.json" rel="manifest"/></head>
+<link href="manifest.json" rel="manifest"/><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+</head>
 <body>
 <div id="app">
 <header id="hud">
@@ -3464,5 +3465,5 @@ function loop(now){
 requestAnimationFrame(loop);
 })();
 </script>
-<script src="./pwa-register.js" type="module"></script></body>
+<script src="./pwa-register.js" defer></script></body>
 </html>
